@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Livres</title>
+</head>
+<body>
+    <h1>Bibliothèque</h1>
+
+    <!-- Formulaire pour ajouter un livre -->
+    <h2>Ajouter un livre</h2>
+    <form action="/ajouter" method="post">
+        ID: <input type="text" name="id" required><br>
+        Titre: <input type="text" name="titre" required><br>
+        Auteur: <input type="text" name="auteur" required><br>
+        Prix (DH): <input type="number" name="prix" step="0.01" required><br>
+        Stock: <input type="number" name="stock" required><br>
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <!-- Formulaire pour rechercher un livre -->
+    <h2>Rechercher un livre</h2>
+    <form action="/rechercher" method="post">
+        Titre: <input type="text" name="titre_recherche" required>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <!-- Liste des livres -->
+    <h2>Liste des livres</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Prix (DH)</th>
+                <th>Stock</th>
+                <th>Total stock (DH)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livre in livres %}
+            <tr>
+                <td>{{ livre['ID'] }}</td>
+                <td>{{ livre['Titre'] }}</td>
+                <td>{{ livre['Auteur'] }}</td>
+                <td>{{ livre['Prix'] }}
